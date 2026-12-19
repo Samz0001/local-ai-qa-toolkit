@@ -1,0 +1,44 @@
+[
+  {
+    "file": "card_genuine.jpg",
+    "status": "PASS",
+    "fields": {
+      "name": "RahulVerma",
+      "dob": "1996-08-14",
+      "gender": "Male",
+      "id_number": "DK-4821-3907-5",
+      "address": "12MGRoad,Pune"
+    },
+    "flags": []
+  },
+  {
+    "file": "card_mismatch.jpg",
+    "status": "MISMATCH",
+    "fields": {
+      "name": "Priya Sharma",
+      "dob": "1999-02-03",
+      "gender": "Female",
+      "id_number": "DK-7712-0456-9",
+      "address": "45LakeView,Indore"
+    },
+    "flags": [
+      "Name matches application",
+      "DOB matches application"
+    ]
+  },
+  {
+    "file": "card_tampered.jpg",
+    "status": "TAMPERED",
+    "fields": {
+      "name": "AmitKumar",
+      "dob": "2001-11-21",
+      "gender": "Male",
+      "id_number": "DK-5531-2290-0",
+      "address": "8StationRoad,Jaipur"
+    },
+    "flags": [
+      "ID checksum digit",
+      "No image tampering (ELA)"
+    ]
+  }
+]

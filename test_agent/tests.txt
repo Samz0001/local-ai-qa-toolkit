@@ -1,0 +1,6 @@
+# One test case per line, in plain English. Lines starting with # are ignored.
+Enter username admin and a wrong password, click login, and check that an error message is shown.
+Log in with username admin and password admin123 and check that the welcome message appears.
+Click the login button without filling anything and check that it says username is required.
+Log in as admin with password admin123, then log out and check that the login form is shown again.
+Check that a "Forgot password" link is present on the login page.

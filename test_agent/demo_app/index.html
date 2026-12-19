@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>DemoShop – Login</title>
+<style>
+  body { font-family: system-ui, sans-serif; background:#f4f5f7; display:flex; justify-content:center; padding-top:80px; }
+  .card { background:#fff; padding:32px; border-radius:8px; width:320px; box-shadow:0 2px 8px rgba(0,0,0,.08); }
+  label { display:block; margin-top:12px; font-size:14px; }
+  input { width:100%; padding:8px; margin-top:4px; box-sizing:border-box; }
+  button { margin-top:20px; width:100%; padding:10px; background:#2563eb; color:#fff; border:0; border-radius:4px; cursor:pointer; }
+  .error { color:#b91c1c; margin-top:12px; min-height:20px; font-size:14px; }
+  #dashboard { display:none; }
+</style>
+</head>
+<body>
+  <div class="card" id="login-card">
+    <h2>DemoShop Login</h2>
+    <form id="login-form" novalidate>
+      <label for="username">Username</label>
+      <input id="username" name="username" placeholder="Enter username">
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" placeholder="Enter password">
+      <button id="login-btn" type="submit">Log in</button>
+      <div class="error" id="error-msg" role="alert"></div>
+    </form>
+  </div>
+
+  <div class="card" id="dashboard">
+    <h2 id="welcome">Welcome back, admin!</h2>
+    <p>You have 3 items in your cart.</p>
+    <button id="logout-btn">Log out</button>
+  </div>
+
+<script>
+  const USERS = { admin: "admin123" };
+  const form = document.getElementById("login-form");
+  const err = document.getElementById("error-msg");
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const u = document.getElementById("username").value.trim();
+    const p = document.getElementById("password").value;
+    if (!u) { err.textContent = "Username is required"; return; }
+    if (!p) { err.textContent = "Password is required"; return; }
+    if (USERS[u] !== p) { err.textContent = "Invalid username or password"; return; }
+    document.getElementById("login-card").style.display = "none";
+    document.getElementById("dashboard").style.display = "block";
+    history.pushState({}, "", "#/dashboard");
+  });
+  document.getElementById("logout-btn").addEventListener("click", () => {
+    document.getElementById("dashboard").style.display = "none";
+    document.getElementById("login-card").style.display = "block";
+    history.pushState({}, "", "#/login");
+  });
+</script>
+</body>
+</html>
